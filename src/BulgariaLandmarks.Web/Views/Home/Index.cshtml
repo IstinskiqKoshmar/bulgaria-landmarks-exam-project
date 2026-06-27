@@ -1,0 +1,114 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Начало";
+}
+
+<section class="hero">
+    <div>
+        <div class="eyebrow">Туристически помощник</div>
+        <h1>Открий красотата на <em>България</em>.</h1>
+        <p>Разглеждай природни, исторически, културни, религиозни и морски забележителности. Намери идеи за пътуване и запази любимите места.</p>
+    </div>
+    <div class="postcard">
+        <div class="icon">🏞️</div>
+        <div class="line"></div>
+        <span>BG</span>
+        <b>пътешествие</b>
+    </div>
+</section>
+
+<div class="search-shell">
+    <form class="search-form" asp-controller="Home" asp-action="Search" method="get">
+        <div class="search-grid">
+            <label>Търсене
+                <input name="query" placeholder="име, град, област, ключова дума" />
+            </label>
+            <label>Категория
+                <select name="categoryId">
+                    <option value="">Всички</option>
+                    @foreach (var category in Model.Categories)
+                    {
+                        <option value="@category.Id">@category.Name</option>
+                    }
+                </select>
+            </label>
+            <label>Област
+                <select name="regionId">
+                    <option value="">Всички</option>
+                    @foreach (var region in Model.Regions)
+                    {
+                        <option value="@region.Id">@region.Name</option>
+                    }
+                </select>
+            </label>
+            <label>Подредба
+                <select name="sort">
+                    <option value="rating">Най-висока оценка</option>
+                    <option value="name">Име</option>
+                    <option value="duration">Кратко посещение</option>
+                    <option value="region">Област</option>
+                </select>
+            </label>
+            <label class="check">
+                <input type="checkbox" name="freeOnly" value="true" /> Безплатен вход
+            </label>
+            <button class="primary" type="submit">Търси места →</button>
+        </div>
+    </form>
+</div>
+
+<section class="section">
+    <div class="section-title">
+        <div>
+            <div class="eyebrow">Популярни предложения</div>
+            <h2>Препоръчани забележителности</h2>
+        </div>
+        <a asp-controller="Landmarks" asp-action="Index">Виж всички →</a>
+    </div>
+    <div class="card-grid">
+        @foreach (var landmark in Model.FeaturedLandmarks)
+        {
+            <article class="landmark-card">
+                <div class="image-tile">@landmark.ImageLabel</div>
+                <div class="meta">
+                    <span class="pill">@landmark.Category.Name</span>
+                    <span class="pill">@landmark.Region.Name</span>
+                </div>
+                <h3>@landmark.Name</h3>
+                <p>@landmark.ShortDescription</p>
+                <div class="price">
+                    <span>⭐ @landmark.Rating.ToString("0.0") · @landmark.VisitDurationHours ч.</span>
+                    <a asp-controller="Landmarks" asp-action="Details" asp-route-id="@landmark.Id">Детайли</a>
+                </div>
+            </article>
+        }
+    </div>
+
+    <div class="stats">
+        <div><b>@Model.LandmarkCount</b><span>забележителности</span></div>
+        <div><b>@Model.Categories.Count</b><span>категории</span></div>
+        <div><b>@Model.Regions.Count</b><span>области</span></div>
+        <div><b>@Model.FavoriteCount</b><span>любими планове</span></div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-title">
+        <div>
+            <div class="eyebrow">Готови идеи</div>
+            <h2>Маршрути за пътуване</h2>
+        </div>
+    </div>
+    <div class="card-grid">
+        @foreach (var route in Model.RoutePlans)
+        {
+            <article class="route-card">
+                <span class="pill">@route.Duration</span>
+                <h3>@route.Title</h3>
+                <p>@route.Description</p>
+                <p><strong>Спирки:</strong> @route.Stops</p>
+                <p><strong>Бюджет:</strong> @route.EstimatedBudget</p>
+            </article>
+        }
+    </div>
+</section>

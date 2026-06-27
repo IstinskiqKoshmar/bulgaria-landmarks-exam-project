@@ -1,0 +1,61 @@
+@model SearchResultsViewModel
+@{
+    ViewData["Title"] = "Резултати от търсене";
+}
+
+<section class="page-head compact">
+    <div class="eyebrow">Търсачка</div>
+    <h1>Намерени места: @Model.Landmarks.Count</h1>
+    <p>Филтрирай по име, област, категория, безплатен вход или подходящо за деца.</p>
+</section>
+
+<section class="content-wrap">
+    <form class="filters" asp-controller="Home" asp-action="Search" method="get">
+        <label>Ключова дума
+            <input name="query" value="@Model.Query" placeholder="например пещера, манастир, море" />
+        </label>
+        <label>Категория
+            <select name="categoryId">
+                <option value="">Всички</option>
+                @foreach (var category in Model.Categories)
+                {
+                    <option value="@category.Id" selected="@(Model.CategoryId == category.Id)">@category.Name</option>
+                }
+            </select>
+        </label>
+        <label>Област
+            <select name="regionId">
+                <option value="">Всички</option>
+                @foreach (var region in Model.Regions)
+                {
+                    <option value="@region.Id" selected="@(Model.RegionId == region.Id)">@region.Name</option>
+                }
+            </select>
+        </label>
+        <button class="primary" type="submit">Обнови</button>
+    </form>
+
+    @if (!Model.Landmarks.Any())
+    {
+        <div class="empty">Няма намерени забележителности по тези критерии.</div>
+    }
+    else
+    {
+        foreach (var landmark in Model.Landmarks)
+        {
+            <article class="result-row">
+                <div>
+                    <small>@landmark.Category.Name · @landmark.Region.Name</small>
+                    <b>@landmark.Name</b>
+                    <small>@landmark.ShortDescription</small>
+                </div>
+                <div><small>Вход</small><b>@landmark.EntranceFee</b></div>
+                <div><small>Сезон</small><b>@landmark.BestSeason</b></div>
+                <div class="result-actions">
+                    <small>⭐ @landmark.Rating.ToString("0.0")</small>
+                    <a class="primary small" asp-controller="Landmarks" asp-action="Details" asp-route-id="@landmark.Id">Детайли</a>
+                </div>
+            </article>
+        }
+    }
+</section>

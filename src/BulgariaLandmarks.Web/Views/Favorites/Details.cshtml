@@ -1,0 +1,21 @@
+@model FavoritePlace
+@{
+    ViewData["Title"] = "Детайли за любимо място";
+}
+
+<section class="details-card">
+    <h1>@Model.Landmark.Name</h1>
+    <p>@Model.Landmark.ShortDescription</p>
+    <dl>
+        <div><dt>План номер</dt><dd>@Model.PlanNumber</dd></div>
+        <div><dt>Посетител</dt><dd>@Model.VisitorName</dd></div>
+        <div><dt>Имейл</dt><dd>@Model.Email</dd></div>
+        <div><dt>Дата</dt><dd>@Model.PlannedVisitDate.ToString("dd.MM.yyyy")</dd></div>
+        <div><dt>Статус</dt><dd>@Model.Status</dd></div>
+        <div><dt>Област</dt><dd>@Model.Landmark.Region.Name</dd></div>
+    </dl>
+    <h3>Бележки</h3>
+    <p>@Model.Notes</p>
+    <a class="primary" asp-controller="Landmarks" asp-action="Details" asp-route-id="@Model.LandmarkId">Към забележителността</a>
+    <a class="secondary" asp-action="Index">Назад</a>
+</section>

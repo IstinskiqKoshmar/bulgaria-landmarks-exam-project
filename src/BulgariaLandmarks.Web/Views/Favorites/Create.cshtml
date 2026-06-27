@@ -1,0 +1,11 @@
+@model FavoritePlace
+@{
+    ViewData["Title"] = "Добавяне в любими";
+}
+
+<section class="form-page">
+    <h1>Добавяне на любимо място</h1>
+    <form asp-action="Create" method="post">
+        <partial name="_Form" model="Model" />
+    </form>
+</section>

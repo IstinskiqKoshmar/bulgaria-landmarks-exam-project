@@ -1,0 +1,17 @@
+@model IReadOnlyList<Landmark>
+
+@foreach (var landmark in Model)
+{
+    <article class="result-row">
+        <div>
+            <small>@landmark.Category.Name · @landmark.Region.Name</small>
+            <b>@landmark.Name</b>
+            <small>@landmark.ShortDescription</small>
+        </div>
+        <div><small>Вход</small><b>@landmark.EntranceFee</b></div>
+        <div><small>Време</small><b>@landmark.VisitDurationHours ч.</b></div>
+        <div class="result-actions">
+            <a class="primary small" asp-controller="Landmarks" asp-action="Details" asp-route-id="@landmark.Id">Детайли</a>
+        </div>
+    </article>
+}

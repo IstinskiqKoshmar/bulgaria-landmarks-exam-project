@@ -1,0 +1,37 @@
+@model Landmark
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<section class="page-head compact">
+    <div class="eyebrow">@Model.Category.Name · @Model.Region.Name</div>
+    <h1>@Model.Name</h1>
+    <p>@Model.ShortDescription</p>
+</section>
+
+<section class="details-card">
+    <div class="details-hero">
+        <div class="image-tile">@Model.ImageLabel</div>
+        <div>
+            <span class="pill">⭐ @Model.Rating.ToString("0.0")</span>
+            <span class="pill">@Model.BestSeason</span>
+            <span class="pill">@Model.VisitDurationHours ч. посещение</span>
+            <h2>За мястото</h2>
+            <p>@Model.Details</p>
+            <a class="primary" asp-controller="Favorites" asp-action="Add" asp-route-landmarkId="@Model.Id">Добави в любими</a>
+            <a class="secondary" asp-action="Index">Назад</a>
+        </div>
+    </div>
+
+    <dl>
+        <div><dt>Местоположение</dt><dd>@Model.Location</dd></div>
+        <div><dt>Работно време</dt><dd>@Model.WorkingHours</dd></div>
+        <div><dt>Вход</dt><dd>@Model.EntranceFee</dd></div>
+        <div><dt>Как да стигнем</dt><dd>@Model.TransportInfo</dd></div>
+        <div><dt>Подходящо за деца</dt><dd>@(Model.IsChildFriendly ? "Да" : "Не")</dd></div>
+        <div><dt>Координати</dt><dd>@Model.Latitude, @Model.Longitude</dd></div>
+    </dl>
+
+    <h3>Полезни съвети</h3>
+    <p>@Model.Tips</p>
+</section>

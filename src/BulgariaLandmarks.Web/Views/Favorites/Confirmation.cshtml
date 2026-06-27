@@ -1,0 +1,17 @@
+@model FavoritePlace
+@{
+    ViewData["Title"] = "Запазено";
+}
+
+<section class="success-page">
+    <div class="success-icon">✓</div>
+    <h1>Мястото е добавено в любими</h1>
+    <p>План номер <strong>@Model.PlanNumber</strong> за <strong>@Model.Landmark.Name</strong> е записан успешно.</p>
+    <div class="confirm-box">
+        <p><strong>Посетител:</strong> @Model.VisitorName</p>
+        <p><strong>Дата:</strong> @Model.PlannedVisitDate.ToString("dd.MM.yyyy")</p>
+        <p><strong>Област:</strong> @Model.Landmark.Region.Name</p>
+    </div>
+    <a class="primary" asp-action="Index">Към любими</a>
+    <a class="secondary" asp-controller="Home" asp-action="Index">Начало</a>
+</section>

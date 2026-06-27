@@ -1,0 +1,29 @@
+@model FavoriteRequestViewModel
+@{
+    ViewData["Title"] = "Добавяне в любими";
+}
+
+<section class="form-page">
+    <h1>Добави „@Model.Landmark.Name“ в любими</h1>
+    <p>@Model.Landmark.ShortDescription</p>
+    <form asp-action="Add" method="post">
+        <input type="hidden" asp-for="LandmarkId" />
+        <div asp-validation-summary="ModelOnly" class="validation"></div>
+        <div class="form-grid">
+            <label>Име
+                <input asp-for="VisitorName" placeholder="Богомил Иринчев" />
+            </label>
+            <label>Имейл
+                <input asp-for="Email" placeholder="example@email.com" />
+            </label>
+            <label>Планирана дата
+                <input asp-for="PlannedVisitDate" type="date" />
+            </label>
+            <label class="wide">Бележки
+                <textarea asp-for="Notes"></textarea>
+            </label>
+        </div>
+        <button class="primary" type="submit">Запази в любими</button>
+        <a class="secondary" asp-controller="Landmarks" asp-action="Details" asp-route-id="@Model.LandmarkId">Назад</a>
+    </form>
+</section>

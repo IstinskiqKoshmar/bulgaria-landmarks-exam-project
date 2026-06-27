@@ -1,0 +1,45 @@
+@model IReadOnlyList<Landmark>
+@{
+    ViewData["Title"] = "Забележителности";
+}
+
+<section class="page-head compact">
+    <div class="eyebrow">Каталог</div>
+    <h1>Всички забележителности</h1>
+    <p>Списък с места, категории, области, рейтинг и полезна информация.</p>
+    <a class="primary" asp-action="Create">Добави забележителност</a>
+</section>
+
+<section class="content-wrap">
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>Име</th>
+                <th>Категория</th>
+                <th>Област</th>
+                <th>Вход</th>
+                <th>Оценка</th>
+                <th>Действия</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var landmark in Model)
+            {
+                <tr>
+                    <td><strong>@landmark.Name</strong><small>@landmark.Location</small></td>
+                    <td>@landmark.Category.Name</td>
+                    <td>@landmark.Region.Name</td>
+                    <td>@landmark.EntranceFee</td>
+                    <td>⭐ @landmark.Rating.ToString("0.0")</td>
+                    <td class="actions">
+                        <a asp-action="Details" asp-route-id="@landmark.Id">Детайли</a>
+                        <a asp-action="Edit" asp-route-id="@landmark.Id">Редакция</a>
+                        <a asp-action="Delete" asp-route-id="@landmark.Id">Изтриване</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

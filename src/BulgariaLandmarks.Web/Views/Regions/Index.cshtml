@@ -1,0 +1,28 @@
+@model IReadOnlyList<Region>
+@{
+    ViewData["Title"] = "Области";
+}
+
+<section class="page-head compact">
+    <div class="eyebrow">Карта и области</div>
+    <h1>Туристически региони</h1>
+    <p>Избери област и виж свързаните забележителности.</p>
+</section>
+
+<section class="content-wrap">
+    <div class="card-grid">
+        @foreach (var region in Model)
+        {
+            <article class="info-card">
+                <div class="image-tile">@region.CenterCity</div>
+                <span class="pill">@region.Area</span>
+                <h3>@region.Name</h3>
+                <p>@region.Description</p>
+                <div class="price">
+                    <span>@region.Landmarks.Count места</span>
+                    <a asp-controller="Home" asp-action="Search" asp-route-regionId="@region.Id">Виж места</a>
+                </div>
+            </article>
+        }
+    </div>
+</section>

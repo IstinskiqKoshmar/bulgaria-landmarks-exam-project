@@ -1,0 +1,61 @@
+@model Landmark
+
+<div asp-validation-summary="ModelOnly" class="validation"></div>
+<div class="form-grid">
+    <label>Име
+        <input asp-for="Name" />
+    </label>
+    <label>Категория
+        <select asp-for="CategoryId" asp-items="ViewBag.Categories"></select>
+    </label>
+    <label>Област
+        <select asp-for="RegionId" asp-items="ViewBag.Regions"></select>
+    </label>
+    <label>Локация
+        <input asp-for="Location" />
+    </label>
+    <label class="wide">Кратко описание
+        <input asp-for="ShortDescription" />
+    </label>
+    <label class="wide">Подробна информация
+        <textarea asp-for="Details"></textarea>
+    </label>
+    <label>Работно време
+        <input asp-for="WorkingHours" />
+    </label>
+    <label>Входна такса
+        <input asp-for="EntranceFee" />
+    </label>
+    <label>Най-подходящ сезон
+        <input asp-for="BestSeason" />
+    </label>
+    <label>Етикет за снимка
+        <input asp-for="ImageLabel" />
+    </label>
+    <label class="wide">Как да стигнем
+        <input asp-for="TransportInfo" />
+    </label>
+    <label class="wide">Полезни съвети
+        <input asp-for="Tips" />
+    </label>
+    <label>Географска ширина
+        <input asp-for="Latitude" />
+    </label>
+    <label>Географска дължина
+        <input asp-for="Longitude" />
+    </label>
+    <label>Оценка
+        <input asp-for="Rating" />
+    </label>
+    <label>Часове за посещение
+        <input asp-for="VisitDurationHours" />
+    </label>
+    <label class="check">
+        <input asp-for="IsFreeEntry" /> Безплатен вход
+    </label>
+    <label class="check">
+        <input asp-for="IsChildFriendly" /> Подходящо за деца
+    </label>
+</div>
+<button class="primary" type="submit">Запази</button>
+<a class="secondary" asp-action="Index">Назад</a>

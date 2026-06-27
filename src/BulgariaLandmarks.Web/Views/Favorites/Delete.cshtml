@@ -1,0 +1,14 @@
+@model FavoritePlace
+@{
+    ViewData["Title"] = "Изтриване";
+}
+
+<section class="form-page">
+    <h1>Изтриване от любими</h1>
+    <p>Сигурен ли си, че искаш да премахнеш <strong>@Model.Landmark.Name</strong> от любимите?</p>
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button class="danger" type="submit">Изтрий</button>
+        <a class="secondary" asp-action="Index">Отказ</a>
+    </form>
+</section>

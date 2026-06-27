@@ -1,0 +1,28 @@
+@model FavoritePlace
+
+<div asp-validation-summary="ModelOnly" class="validation"></div>
+<div class="form-grid">
+    <label>Номер
+        <input asp-for="PlanNumber" placeholder="BG-0003" />
+    </label>
+    <label>Забележителност
+        <select asp-for="LandmarkId" asp-items="ViewBag.Landmarks"></select>
+    </label>
+    <label>Име
+        <input asp-for="VisitorName" />
+    </label>
+    <label>Имейл
+        <input asp-for="Email" />
+    </label>
+    <label>Дата
+        <input asp-for="PlannedVisitDate" type="date" />
+    </label>
+    <label>Статус
+        <input asp-for="Status" />
+    </label>
+    <label class="wide">Бележки
+        <textarea asp-for="Notes"></textarea>
+    </label>
+</div>
+<button class="primary" type="submit">Запази</button>
+<a class="secondary" asp-action="Index">Назад</a>

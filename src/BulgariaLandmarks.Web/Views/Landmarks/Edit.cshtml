@@ -1,0 +1,12 @@
+@model Landmark
+@{
+    ViewData["Title"] = "Редакция";
+}
+
+<section class="form-page">
+    <h1>Редакция на забележителност</h1>
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="Id" />
+        <partial name="_Form" model="Model" />
+    </form>
+</section>
